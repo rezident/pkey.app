@@ -4,6 +4,7 @@
     --secondary-color: #5e6673;
     --action-color: #315acf;
     --brand-color: #315acf;
+    --error-color: #b42318;
 }
 
 :root[data-theme='dark'] {
@@ -12,4 +13,5 @@
     --secondary-color: #a6afbd;
     --action-color: #3070e5;
     --brand-color: #3478f6;
+    --error-color: #ff8a80;
 }

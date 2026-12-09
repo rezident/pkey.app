@@ -8,6 +8,7 @@ import styles from './Input.module.css';
 
 interface Props extends Omit<ComponentPropsWithoutRef<'input'>, 'placeholder'> {
     label: string;
+    error?: string;
     className?: string;
     controlClassName?: string;
     action?: {
@@ -20,6 +21,7 @@ interface Props extends Omit<ComponentPropsWithoutRef<'input'>, 'placeholder'> {
 export const Input: FC<Props> = ({
     action,
     label,
+    error,
     className,
     controlClassName,
     id,
@@ -33,7 +35,12 @@ export const Input: FC<Props> = ({
             <input
                 {...inputProps}
                 id={inputId}
-                className={clsx(styles.control, action && styles.withAction, controlClassName)}
+                className={clsx(
+                    styles.control,
+                    action && styles.withAction,
+                    error && styles.invalid,
+                    controlClassName,
+                )}
                 placeholder=""
             />
             <label className={styles.label} htmlFor={inputId}>
@@ -47,6 +54,7 @@ export const Input: FC<Props> = ({
                     disabled={action.disabled}
                 />
             )}
+            <p className={styles.error}>{error}</p>
         </div>
     );
 };
