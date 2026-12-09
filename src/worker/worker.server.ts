@@ -20,6 +20,7 @@ self.onmessage = async (event: MessageEvent<RequestMessage>) => {
         const handler = contract[method] as (...args: unknown[]) => unknown;
         self.postMessage(createResponseMessage(uuid, 'resolve', await handler(...args)));
     } catch (e) {
-        self.postMessage(createResponseMessage(uuid, 'reject', String(e)));
+        const message = e instanceof Error ? e.message : String(e);
+        self.postMessage(createResponseMessage(uuid, 'reject', message));
     }
 };
